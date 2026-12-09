@@ -202,11 +202,10 @@ public class SetupActivity extends Activity {
     private void showWelcomeScreen() {
         LinearLayout layout = baseLayout();
 
-        message = text("WarDroid needs the game files from your own copy of Warcraft II: "
-            + "the Battle.net Edition from Blizzard's shop or on CD, the original DOS CD, "
-            + "or the GOG version.\n\n"
-            + "1. Copy everything from the CD, or your whole Warcraft II folder from a PC, "
-            + "into a new folder on this phone (for example Download/Warcraft II).\n"
+        message = text("WarDroid needs the game files from your own copy of "
+            + "Warcraft II: Battle.net Edition, sold on Blizzard's shop.\n\n"
+            + "1. Install the game on a PC, then copy everything in its folder "
+            + "into the folder Download/Warcraft II on this phone.\n"
             + "2. Tap the button below and choose that folder.\n\n"
             + "WarDroid then builds its game data from those files. This happens only once, "
             + "takes a few minutes and needs about 1.1 GB of free space besides the copied files. "
@@ -315,7 +314,7 @@ public class SetupActivity extends Activity {
         List<CdFile> files = listFolder(tree);
         if (!looksLikeWarcraft2(files)) {
             throw new UserError("This folder doesn't look like Warcraft II. Choose the folder that has "
-                + "INSTALL.MPQ or install.exe in it (Battle.net Edition or GOG), or the DATA folder of the DOS CD.");
+                + "INSTALL.MPQ and SUPPORT in it, usually Download/Warcraft II.");
         }
         long cdBytes = 0;
         for (CdFile f : files) {

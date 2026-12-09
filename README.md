@@ -56,9 +56,7 @@ An external mouse and keyboard still work as on PC.
 
 ## Install
 
-You need your own copy of Warcraft II: the **Battle.net Edition** from the [Blizzard Shop](https://us.shop.battle.net/en-us/product/warcraft-2-battle-net-edition), the **Battle.net Edition CD**, the original **DOS CD**, or the **GOG** version. The app contains no Blizzard files; it builds its game data from yours. Check the [system requirements](#system-requirements) first, especially the free space.
-
-Tested with the Battle.net Edition from the Blizzard Shop and the Battle.net Edition CD. The DOS CD and GOG versions should work too (the extractor supports them), but they are untested so far.
+You need your own copy of **Warcraft II: Battle.net Edition** from the [Blizzard Shop](https://us.shop.battle.net/en-us/product/warcraft-2-battle-net-edition) and a Windows PC to download it with. The app contains no Blizzard files; it builds its game data from yours. Check the [system requirements](#system-requirements) first, especially the free space.
 
 ### 1. Install the app
 
@@ -68,16 +66,14 @@ On your phone, download **[WarDroid.apk](https://github.com/vhnizda/WarDroid/rel
 
 Everything goes into one folder on the phone: **`Download\Warcraft II`**. Copy all the files, exactly as they are: don't pick files, rename them or unzip anything.
 
-1. On the phone, open the **Files** app (or **My Files**) and create a new folder named `Warcraft II` inside **Download**.
-2. Plug the phone into your PC with a USB cable. On the phone, choose **File transfer** when asked. On the PC, the phone appears in File Explorer; open its **Download\Warcraft II** folder.
-3. Copy your game files into it:
-   - **Blizzard Shop:** install the game with the Battle.net app. In the app, click the gear next to **Play** and choose **Show in Explorer**. That opens the game's folder (usually `C:\Program Files (x86)\Warcraft II`). Select everything in it (**Ctrl+A**) and copy it into the phone's `Download\Warcraft II`. About 580 MB.
-   - **Battle.net Edition CD:** open the CD in File Explorer, select everything on it (**Ctrl+A**) and copy it into the phone's `Download\Warcraft II`. About 570 MB.
-   - **GOG:** open the folder Warcraft II is installed in (usually `C:\GOG Games\Warcraft II`), select everything and copy it the same way.
-   - **DOS CD:** copy everything on the CD the same way.
-4. Wait until Windows says the copy is complete before unplugging the phone.
+1. On your PC, install Warcraft II: Battle.net Edition with the Battle.net app.
+2. On the phone, open the **Files** app (or **My Files**) and create a new folder named `Warcraft II` inside **Download**.
+3. Plug the phone into your PC with a USB cable. On the phone, choose **File transfer** when asked. On the PC, the phone appears in File Explorer; open its **Download\Warcraft II** folder.
+4. In the Battle.net app, click the gear next to **Play** and choose **Show in Explorer**. That opens the game's folder (usually `C:\Program Files (x86)\Warcraft II`).
+5. Select everything in that folder (**Ctrl+A**) and copy it into the phone's `Download\Warcraft II`. It's about 580 MB.
+6. Wait until Windows says the copy is complete before unplugging the phone.
 
-To check: the phone's `Download\Warcraft II` should now contain the game's files directly: `INSTALL.MPQ` (Blizzard Shop) or `INSTALL.EXE` (CD and GOG), or a `DATA` folder (DOS CD), not just another folder.
+To check: the phone's `Download\Warcraft II` should now contain `INSTALL.MPQ` and a `SUPPORT` folder directly, not just another folder.
 
 ### 3. Let WarDroid build its game data
 
@@ -99,7 +95,7 @@ To build the app from source, see [docs/building.md](docs/building.md). More tec
 
 | | |
 |---|---|
-| **Game** | Your own Warcraft II: Battle.net Edition (Blizzard Shop or CD), the original DOS CD, or the GOG version |
+| **Game** | Warcraft II: Battle.net Edition from the [Blizzard Shop](https://us.shop.battle.net/en-us/product/warcraft-2-battle-net-edition), and a Windows PC to download it |
 | **Android** | 6.0 or newer |
 | **Processor** | ARM, 32-bit or 64-bit (nearly every Android phone and tablet) |
 | **Screen** | Phone or tablet, played in landscape |
