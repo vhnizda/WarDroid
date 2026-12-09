@@ -167,8 +167,9 @@ public class SetupActivity extends Activity {
         LinearLayout layout = baseLayout();
 
         message = text("WarDroid needs the game files from your own copy of Warcraft II: "
-            + "the Battle.net Edition CD, the original DOS CD, or the GOG version.\n\n"
-            + "1. Copy everything from the CD, or from your Warcraft II folder on a PC, "
+            + "the Battle.net Edition from Blizzard's shop or on CD, the original DOS CD, "
+            + "or the GOG version.\n\n"
+            + "1. Copy everything from the CD, or your whole Warcraft II folder from a PC, "
             + "into a new folder on this phone (for example Download/Warcraft II).\n"
             + "2. Tap the button below and choose that folder.\n\n"
             + "WarDroid then builds its game data from those files. This happens only once, "
@@ -278,13 +279,25 @@ public class SetupActivity extends Activity {
         List<CdFile> files = listFolder(tree);
         if (!looksLikeWarcraft2(files)) {
             throw new UserError("This folder doesn't look like Warcraft II. Choose the folder that has "
-                + "install.exe in it (Battle.net CD or GOG), or the DATA folder of the DOS CD.");
+                + "INSTALL.MPQ or install.exe in it (Battle.net Edition or GOG), or the DATA folder of the DOS CD.");
         }
         long cdBytes = 0;
+        // The extractor copies the game's archive into the data folder until
+        // it is deleted at the end. For the Battle.net CD and the Blizzard
+        // shop version that is install.exe or install.mpq; for others, assume
+        // the whole folder.
+        long archiveBytes = -1;
         for (CdFile f : files) {
             cdBytes += f.size;
+            String p = f.path.toLowerCase(Locale.ROOT);
+            if (p.equals("install.exe") || p.equals("install.mpq")) {
+                archiveBytes = f.size;
+            }
         }
-        long needed = 2 * cdBytes + EXTRACT_BYTES + SPARE_BYTES;
+        if (archiveBytes < 0) {
+            archiveBytes = cdBytes;
+        }
+        long needed = cdBytes + archiveBytes + EXTRACT_BYTES + SPARE_BYTES;
         long free = freeBytes();
         if (free < needed) {
             throw new UserError(notEnoughSpace(needed, free));

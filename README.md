@@ -56,9 +56,9 @@ An external mouse and keyboard still work as on PC.
 
 ## Install
 
-You need an Android phone or tablet with Android 6.0 or newer, about 1.5 GB of free space, and your own copy of Warcraft II: the **Battle.net Edition CD**, the original **DOS CD**, or the **GOG** version. The app contains no Blizzard files; it builds its game data from yours.
+You need an Android phone or tablet with Android 6.0 or newer, about 1.5 GB of free space, and your own copy of Warcraft II: the **Battle.net Edition** from the [Blizzard Shop](https://us.shop.battle.net/en-us/product/warcraft-2-battle-net-edition), the **Battle.net Edition CD**, the original **DOS CD**, or the **GOG** version. The app contains no Blizzard files; it builds its game data from yours.
 
-Tested with the Battle.net Edition CD. The DOS CD and GOG versions should work too (the extractor supports them), but they are untested so far.
+Tested with the Battle.net Edition from the Blizzard Shop and the Battle.net Edition CD. The DOS CD and GOG versions should work too (the extractor supports them), but they are untested so far.
 
 ### 1. Install the app
 
@@ -66,6 +66,7 @@ On your phone, download **[WarDroid.apk](https://github.com/vhnizda/WarDroid/rel
 
 ### 2. Copy your Warcraft II files to the phone
 
+- **From the Blizzard Shop:** install the game on a PC with the Battle.net app. In the app, open the game's settings (the gear next to Play) and choose **Show in Explorer** to find its folder (for example `C:\Program Files (x86)\Warcraft II`). Plug the phone into the PC with a USB cable, choose **File transfer** on the phone, and copy that whole folder to the phone, for example as `Download\Warcraft II`.
 - **From the CD:** put it in a PC, plug the phone into the PC with a USB cable, choose **File transfer** on the phone, and copy everything on the CD into a new folder on the phone, for example `Download\Warcraft II`.
 - **From GOG:** copy the folder Warcraft II is installed in (for example `C:\GOG Games\Warcraft II`) to the phone the same way.
 
