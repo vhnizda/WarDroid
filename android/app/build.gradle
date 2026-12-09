@@ -14,6 +14,21 @@ def offlineAssets = file("${workDir}/build/offline-assets")
 // Only the extractor needs the original installer.
 def dataExcludes = ['install.exe']
 
+// The free part of the game: Wargus's scripts, maps, campaigns and shaders,
+// laid out as in data.Wargus. SetupActivity unpacks it and adds the data the
+// player extracts from their own Warcraft II CD.
+def wargusDir = file('../../game/wargus')
+def wargusAssets = file("${workDir}/build/wargus-assets")
+def packWargus = tasks.register('packWargusFiles', Zip) {
+    from(wargusDir) { include 'campaigns/**', 'maps/**', 'shaders/**', 'scripts/**' }
+    from("${wargusDir}/contrib") { into 'graphics/ui' }
+    destinationDirectory = wargusAssets
+    archiveFileName = 'wargus.zip'
+    // The same files give the same zip, so packaging can skip it.
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
 android {
     namespace 'com.vaclav.wargusport'
     compileSdk 37
@@ -25,8 +40,8 @@ android {
         // SDL 2.0.22 registers broadcast receivers without the export flag
         // that Android 14 requires once an app targets API 34 or higher.
         targetSdk 33
-        versionCode 2
-        versionName '1.0'
+        versionCode 3
+        versionName '1.1'
 
         ndk {
             // Override with -Pwarcraftai.abis=x86_64 for an emulator build.
@@ -35,7 +50,7 @@ android {
 
         externalNativeBuild {
             cmake {
-                targets 'main'
+                targets 'main', 'wartool'
                 arguments '-DANDROID_STL=c++_static',
                           "-DSTRATAGUS_HOST_TOLUAPP=${hostToluapp}",
                           "-DENGINE_DIR=${engineDir}"
@@ -63,6 +78,17 @@ android {
     // The folder is always an asset source, emptied for normal builds, so
     // Gradle sees the data leave and a normal APK never keeps it.
     sourceSets.main.assets.srcDirs += offlineAssets
+    // Wargus's free files, packed into every APK.
+    sourceSets.main.assets.srcDirs += wargusAssets
+
+    packaging {
+        // Unpack the native libraries onto the phone, so SetupActivity can
+        // run libwartool.so, the CD extractor, as a program.
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+
     androidResources {
         // data.zip is already compressed.
         noCompress 'zip'
@@ -109,3 +135,4 @@ if (bundleData != null) {
     }
     tasks.named('preBuild') { dependsOn clearData }
 }
+tasks.named('preBuild') { dependsOn packWargus }

@@ -10,6 +10,19 @@ index 9ba608154..6bd8a4d9a 100644
  	src/ui/ui.cpp
  	src/ui/uitimer.cpp
  	src/ui/widgets.cpp
+diff --git a/gameheaders/stratagus-gameutils.h b/gameheaders/stratagus-gameutils.h
+index 1b815bb92..b7bb5cd9b 100644
+--- a/gameheaders/stratagus-gameutils.h
++++ b/gameheaders/stratagus-gameutils.h
+@@ -66,7 +66,7 @@ stratagus-game-launcher.h - Stratagus Game Launcher
+ 	 PathRemoveFileSpecA(x); \
+ 	 if (x[strlen(x) - 1] == '\\') x[strlen(x) - 1] = '\0'
+ #else
+-# if defined(USE_MAC)
++# if defined(USE_MAC) || defined(__ANDROID__)
+ #  define parentdir(x) strcpy(x, dirname(x))
+ # else
+ #  define parentdir(x) dirname(x)
 diff --git a/src/action/actions.cpp b/src/action/actions.cpp
 index f44cf547b..0a9b57716 100644
 --- a/src/action/actions.cpp

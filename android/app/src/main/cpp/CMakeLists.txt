@@ -57,3 +57,42 @@ add_dependencies(main vendored_outputs)
 # stratagus_lib.
 get_directory_property(ENGINE_INCLUDES DIRECTORY "${ENGINE_DIR}" INCLUDE_DIRECTORIES)
 target_include_directories(main PRIVATE ${ENGINE_INCLUDES})
+
+# Wargus's extractor, wartool, so the phone can turn the player's own
+# Warcraft II CD files into game data. Android only packages files named
+# lib*.so, so the program is called libwartool.so and SetupActivity runs it
+# from the app's native library folder.
+set(WARGUS_DIR "${ENGINE_DIR}/../../game/wargus")
+cmake_path(NORMAL_PATH WARGUS_DIR)
+foreach(var ZLIB_INCLUDE_DIR ZLIB_LIBRARIES PNG_INCLUDE_DIR PNG_LIBRARY BZIP2_INCLUDE_DIR BZIP2_LIBRARIES)
+    get_directory_property(${var} DIRECTORY "${ENGINE_DIR}" DEFINITION ${var})
+endforeach()
+
+# StormLib reads the Battle.net CD's install.exe. Point it at the engine's
+# zlib and bzip2 so they aren't linked twice.
+set(ZLIB_INCLUDE_DIR "${ZLIB_INCLUDE_DIR}" CACHE PATH "" FORCE)
+set(ZLIB_LIBRARY "${ZLIB_LIBRARIES}" CACHE FILEPATH "" FORCE)
+set(BZIP2_INCLUDE_DIR "${BZIP2_INCLUDE_DIR}" CACHE PATH "" FORCE)
+set(BZIP2_LIBRARY_RELEASE "${BZIP2_LIBRARIES}" CACHE FILEPATH "" FORCE)
+set(STORM_SKIP_INSTALL ON CACHE BOOL "" FORCE)
+add_subdirectory("${WARGUS_DIR}/StormLib" stormlib EXCLUDE_FROM_ALL)
+add_dependencies(storm vendored_outputs)
+
+add_executable(wartool
+    "${WARGUS_DIR}/wartool.cpp"
+    "${WARGUS_DIR}/pud.cpp"
+    "${WARGUS_DIR}/xmi2mid.cpp"
+    rip_music_android.cpp
+)
+target_compile_features(wartool PRIVATE cxx_std_17)
+target_compile_definitions(wartool PRIVATE USE_STORMLIB __STORMLIB_SELF__
+    DATA_PATH="." SCRIPTS_PATH="." STRATAGUS_BIN="none")
+target_include_directories(wartool PRIVATE
+    "${WARGUS_DIR}" "${WARGUS_DIR}/StormLib/src" "${ENGINE_DIR}/gameheaders"
+    "${PNG_INCLUDE_DIR}" "${ZLIB_INCLUDE_DIR}")
+target_link_libraries(wartool PRIVATE storm ${PNG_LIBRARY} ${ZLIB_LIBRARIES} ${BZIP2_LIBRARIES} log)
+add_dependencies(wartool vendored_outputs)
+set_target_properties(wartool PROPERTIES
+    OUTPUT_NAME "libwartool.so"
+    PREFIX "" SUFFIX ""
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_LIBRARY_OUTPUT_DIRECTORY}")

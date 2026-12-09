@@ -56,6 +56,19 @@ D:\w\android\gradlew.bat -p D:\w\android --project-cache-dir D:/WarcraftAI-work/
 
 The APK lands in `D:\WarcraftAI-work\build\gradle\app\outputs\apk\debug`. Paths are set in `android/gradle.properties`.
 
+### What the normal APK contains
+
+The normal APK has no Blizzard files, so it can be published. It carries:
+
+- `assets/wargus.zip`: Wargus's own `campaigns`, `maps`, `shaders` and `scripts`, plus `contrib` as `graphics/ui`, packed by the `packWargusFiles` Gradle task.
+- `lib/<abi>/libwartool.so`: Wargus's extractor, built for Android by `android/app/src/main/cpp/CMakeLists.txt` with StormLib and the engine's zlib, libpng and bzip2. It is a program, not a library: Android only unpacks files named `lib*.so`, so it carries that name, and `useLegacyPackaging` makes sure it lands on the phone where it can run. Audio CD ripping is replaced by a stub (`rip_music_android.cpp`).
+
+On first launch `SetupActivity` asks for the Warcraft II folder with the system folder picker, copies it to `files/cd-import` (skipping `DIRECTX6`, `ISP`, `MANUAL` and `UPDATES`), unpacks `wargus.zip` into a new data folder, runs the extractor over it, drops the extractor's copy of `install.exe`, and swaps the folder into place as `data.Wargus`. The extractor's output goes to `files/extract-log.txt`. A Battle.net CD takes under a minute on the emulator and gives about 315 MB.
+
+After each install or update (`.wardroid-wargus` holds the stamp), it lays `wargus.zip` over the existing `data.Wargus` again. Wargus's files and the extracted ones never share a name, so the extracted data stays. This also replaces scripts pushed with adb, so push changed scripts after the first launch of a new build.
+
+The extractor needed one engine fix: `parentdir()` in `gameheaders/stratagus-gameutils.h` relied on `dirname()` changing its argument in place, which Android's `dirname()` doesn't do.
+
 ### Offline APK (game data included)
 
 For a phone with no computer or internet, add `-Pwarcraftai.bundleData=D:/WarcraftAI-work/data.Wargus` to the build command. The data is zipped into the APK, without the original `install.exe`. On the first launch after each install or update, `SetupActivity` unpacks it into the game's data folder with a progress bar, then starts the game. A normal build has no data and goes straight to the game.
