@@ -52,7 +52,7 @@ export JAVA_HOME="D:/Android/AndroidStudio/jbr" ANDROID_HOME="D:/Android/Sdk" GR
 cmd //c "D:\\w\\android\\gradlew.bat -p D:\\w\\android --project-cache-dir D:/WarcraftAI-work/gradle-project-cache assembleDebug -q"
 ```
 
-- Output: `D:\WarcraftAI-work\build\gradle\app\outputs\apk\debug\app-debug.apk`. Copy phone builds to `D:\w\dist\wardroid-1.1-debug-arm.apk` (git-ignored).
+- Output: `D:\WarcraftAI-work\build\gradle\app\outputs\apk\debug\app-debug.apk`. Copy phone builds to `D:\w\dist\wardroid-1.2-debug-arm.apk` (git-ignored).
 - Emulator build: add `-Pwarcraftai.abis=x86_64`.
 - Offline (USB) build with the game data inside: add `-Pwarcraftai.bundleData=D:/WarcraftAI-work/data.Wargus`, then copy the APK to `D:\WarcraftAI-work\offline\WarDroid-USB\WarDroid.apk` (next to `Instructions.txt`). Check its `assets/data.zip` has the current scripts and no `install.exe`.
 
