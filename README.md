@@ -56,6 +56,8 @@ An external mouse and keyboard still work as on PC.
 
 You need an Android phone or tablet with Android 6.0 or newer, about 1.5 GB of free space, and your own copy of Warcraft II: the **Battle.net Edition CD**, the original **DOS CD**, or the **GOG** version. The app contains no Blizzard files; it builds its game data from yours.
 
+Tested with the Battle.net Edition CD. The DOS CD and GOG versions should work too (the extractor supports them), but they are untested so far.
+
 ### 1. Install the app
 
 On your phone, download **[WarDroid.apk](https://github.com/vhnizda/WarDroid/releases/latest/download/WarDroid.apk)** and open it. Android asks whether your browser (or file manager) may install apps: allow it, then tap **Install**.

@@ -165,11 +165,14 @@ public class SetupActivity extends Activity {
         message = text("WarDroid needs the game files from your own copy of Warcraft II: "
             + "the Battle.net Edition CD, the original DOS CD, or the GOG version.\n\n"
             + "1. Copy everything from the CD, or from your Warcraft II folder on a PC, "
-            + "into a folder on this phone (for example into Download).\n"
+            + "into a new folder on this phone (for example Download/Warcraft II).\n"
             + "2. Tap the button below and choose that folder.\n\n"
             + "WarDroid then builds its game data from those files. This happens only once, "
             + "takes a few minutes and needs about 1.5 GB of free space. "
             + "Afterwards you can delete the copied folder.", 17);
+        // Left-aligned, with room on both sides so it never touches the edge.
+        message.setGravity(Gravity.START);
+        message.setPadding(dp(24), dp(12), dp(24), dp(12));
         layout.addView(message);
 
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
