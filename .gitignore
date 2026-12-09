@@ -9,6 +9,9 @@ setup_warcraft_ii*
 [iI][nN][sS][tT][aA][lL][lL].[eE][xX][eE]
 [tT][oO][mM][eE].[0-9]
 
+# Machine-specific notes for Claude (phones, local folders).
+CLAUDE.local.md
+
 # Build output lives in D:\WarcraftAI-work, these are a safety net.
 build/
 .gradle/
