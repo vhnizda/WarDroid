@@ -97,11 +97,10 @@ To build the app from source, see [docs/building.md](docs/building.md). More tec
 |---|---|
 | **Game** | Warcraft II: Battle.net Edition from the [Blizzard Shop](https://us.shop.battle.net/en-us/product/warcraft-2-battle-net-edition), and a Windows PC to download it |
 | **Android** | 6.0 or newer |
-| **Processor** | ARM, 32-bit or 64-bit (nearly every Android phone and tablet) |
+| **Processor** | 64-bit ARM. Recommended: about 2 GHz with 8 cores, as in most mid-range phones since 2018 (for example Snapdragon 660 or newer). Older and slower phones may work but are untested. |
 | **Screen** | Phone or tablet, played in landscape |
-| **Controls** | Touch. A mouse and keyboard also work. |
+| **Controls** | Touch (a mouse and keyboard also work, but the game is designed for touch) |
 | **App** | About 45 MB to download, about 65 MB installed |
 | **Free space to set up** | About 1.1 GB, plus the about 580 MB of game files you copy to the phone: about 1.8 GB in all |
 | **Space after setup** | About 400 MB (the app and its game data), once you delete the copied game files |
-| **Internet** | Only to download the app. Multiplayer games run over local Wi-Fi. |
 | **Tested on** | Samsung Galaxy S9, a Huawei Mate phone, and an Android 12 emulator |
