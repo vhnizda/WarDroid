@@ -65,6 +65,9 @@ public class SetupActivity extends Activity {
     // the CD's archive that the extractor keeps until it is deleted.
     private static final long EXTRACT_BYTES = 450L * 1024 * 1024;
     private static final int PICK_FOLDER = 1;
+    // Blizzard sells the Battle.net Edition, which WarDroid is tested with.
+    private static final String STORE_URL =
+        "https://us.shop.battle.net/en-us/product/warcraft-2-battle-net-edition";
     // Lines wartool prints for a Battle.net CD, for the progress bar.
     private static final int WARTOOL_LINES = 760;
     // Folders on the CD the extractor never reads.
@@ -74,6 +77,7 @@ public class SetupActivity extends Activity {
     private TextView message;
     private ProgressBar progress;
     private Button pickButton;
+    private LinearLayout buttonRow;
     private boolean busy;
 
     @Override
@@ -192,12 +196,46 @@ public class SetupActivity extends Activity {
         pickButton.setBackground(frame);
         pickButton.setPadding(dp(32), dp(12), dp(32), dp(12));
         pickButton.setOnClickListener(v -> pickFolder());
+
+        // For players without the game: Blizzard's own store page. Plainer
+        // than the gold-framed main button.
+        Button buyButton = new Button(this);
+        buyButton.setText("Buy Warcraft II");
+        buyButton.setAllCaps(false);
+        buyButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        buyButton.setTextColor(Color.WHITE);
+        GradientDrawable plain = new GradientDrawable();
+        plain.setColor(Color.rgb(48, 34, 18));
+        plain.setStroke(dp(1), Color.rgb(140, 120, 90));
+        plain.setCornerRadius(dp(6));
+        buyButton.setBackground(plain);
+        buyButton.setPadding(dp(32), dp(12), dp(32), dp(12));
+        buyButton.setOnClickListener(v -> openStore());
+
+        buttonRow = new LinearLayout(this);
+        buttonRow.setOrientation(LinearLayout.HORIZONTAL);
+        buttonRow.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams gap = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        gap.setMarginStart(dp(24));
+        buttonRow.addView(pickButton);
+        buttonRow.addView(buyButton, gap);
+
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(8);
-        layout.addView(pickButton, lp);
+        layout.addView(buttonRow, lp);
 
         setScrollingContent(layout);
+    }
+
+    private void openStore() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(STORE_URL)));
+        } catch (Exception e) {
+            message.setText("This phone has no web browser to open the store. "
+                + "Warcraft II: Battle.net Edition is sold at " + STORE_URL);
+        }
     }
 
     private void pickFolder() {
@@ -216,7 +254,7 @@ public class SetupActivity extends Activity {
             return;
         }
         Uri tree = result.getData();
-        pickButton.setVisibility(View.GONE);
+        buttonRow.setVisibility(View.GONE);
         progress.setVisibility(View.VISIBLE);
         progress.setProgress(0);
         message.setText("Looking at the folder...");
@@ -426,9 +464,9 @@ public class SetupActivity extends Activity {
     private void failed(String text) {
         busy = false;
         showError(text);
-        if (pickButton != null) {
+        if (buttonRow != null) {
             pickButton.setText("Choose another folder");
-            pickButton.setVisibility(View.VISIBLE);
+            buttonRow.setVisibility(View.VISIBLE);
         }
     }
 

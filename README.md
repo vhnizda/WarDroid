@@ -1,5 +1,7 @@
 # WarDroid
 
+> **You need your own copy of Warcraft II to play.** Blizzard still sells it: **[Buy Warcraft II: Battle.net Edition](https://us.shop.battle.net/en-us/product/warcraft-2-battle-net-edition)** on the Blizzard Shop. Then [install WarDroid](#install) and point it at your game files.
+
 ## Thanks
 
 WarDroid stands on the work of the **[Wargus](https://wargus.github.io)** team ([source](https://github.com/Wargus/wargus)) and the **[Stratagus](https://github.com/Wargus/stratagus)** engine. Together they rebuilt Warcraft II: Tides of Darkness as open source. Thank you to everyone who has contributed to them over the years.
