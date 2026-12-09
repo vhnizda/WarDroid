@@ -14,7 +14,7 @@ Machine-specific details (phones, emulator, local folders) are in `CLAUDE.local.
 - **Commit only when I ask**, then push straight away: the GitHub repo is public and should match my machine. End commit messages with the Co-Authored-By line.
 - **Install on phones only when I ask.** "Push it to the phone" means install the current build and copy the changed scripts to the connected phone.
 - **Ask before downloading anything.**
-- **Heavy files go on D:**, never in this cloud-synced folder.
+- **Heavy files go in `D:\WarcraftAI-work`**, never in the project folder.
 
 ## Never commit game data
 

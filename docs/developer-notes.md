@@ -1,6 +1,6 @@
 ﻿# Developer notes
 
-Notes from the main development setup, where the project folder is cloud-synced and everything heavy lives on D:. The README has the plain build guide.
+Notes from the main development setup, where the project lives in `D:\Projects\wardroid` and everything heavy lives in `D:\WarcraftAI-work`. The README has the plain build guide.
 
 ## Layout
 
@@ -12,11 +12,10 @@ Notes from the main development setup, where the project folder is cloud-synced 
 | `android/app/src/main/cpp` | Native build that wraps the engine into `libmain.so` |
 | `android/patches` | Changes to upstream code needed for Android |
 
-Because this folder is synced by IDrive, everything heavy lives on D: instead:
+The project lives in `D:\Projects\wardroid`. Build output and game data stay outside it:
 
 | Path | Contents |
 |---|---|
-| `D:\WarcraftAI-work\git` | Git history, including submodules |
 | `D:\WarcraftAI-work\build` | Build output |
 | `D:\WarcraftAI-work\data` | Extracted game data, never committed |
 | `D:\Android` | Android Studio, SDK, and `gradle-home` (Gradle caches shared by all Android projects) |
@@ -28,7 +27,7 @@ Because this folder is synced by IDrive, everything heavy lives on D: instead:
 1. Create the junction `D:\w`, which points at this folder. The real path is long enough to push SDL's header copy step past the Windows command line limit.
 
    ```powershell
-   New-Item -ItemType Junction -Path D:\w -Target "C:\Users\Vaclav\Cloud-Drive\0. Game Essence\WarcraftAI"
+   New-Item -ItemType Junction -Path D:\w -Target D:\Projects\wardroid
    ```
 
 2. Apply the patches. Repeat this after updating submodules.
@@ -61,7 +60,7 @@ The APK lands in `D:\WarcraftAI-work\build\gradle\app\outputs\apk\debug`. Paths 
 
 For a phone with no computer or internet, add `-Pwarcraftai.bundleData=D:/WarcraftAI-work/data.Wargus` to the build command. The data is zipped into the APK, without the original `install.exe`. On the first launch after each install or update, `SetupActivity` unpacks it into the game's data folder with a progress bar, then starts the game. A normal build has no data and goes straight to the game.
 
-The result is about 375 MB and contains Blizzard's files. Keep it in `D:\WarcraftAI-work\offline`, never in `dist` or anywhere else in this synced, public repo. The next normal build removes the data again.
+The result is about 375 MB and contains Blizzard's files. Keep it in `D:\WarcraftAI-work\offline`, never in `dist` or anywhere else in this public repo. The next normal build removes the data again.
 
 | Setting | Value |
 |---|---|
