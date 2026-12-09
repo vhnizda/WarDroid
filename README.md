@@ -100,7 +100,7 @@ To build the app from source, see [docs/building.md](docs/building.md). More tec
 | **Processor** | 64-bit ARM. Recommended: about 2 GHz with 8 cores, as in most mid-range phones since 2018 (for example Snapdragon 660 or newer). Older and slower phones may work but are untested. |
 | **Screen** | Phone or tablet, played in landscape |
 | **Controls** | Touch (a mouse and keyboard also work, but the game is designed for touch) |
-| **App** | About 45 MB to download, about 65 MB installed |
+| **App** | About 40 MB to download, about 60 MB installed |
 | **Free space to set up** | About 1.1 GB, plus the about 580 MB of game files you copy to the phone: about 1.8 GB in all |
 | **Space after setup** | About 400 MB (the app and its game data), once you delete the copied game files |
 | **Tested on** | Samsung Galaxy S9, a Huawei Mate phone, and an Android 12 emulator |

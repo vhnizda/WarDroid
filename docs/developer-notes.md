@@ -81,7 +81,7 @@ The result is about 375 MB and contains Blizzard's files. Keep it in `D:\Warcraf
 
 | Setting | Value |
 |---|---|
-| ABIs | `armeabi-v7a`, `arm64-v8a` |
+| ABIs | `arm64-v8a` (64-bit ARM only) |
 | Minimum Android | 6.0 (API 23) |
 | Target API | 33, because SDL 2.0.22 breaks on Android 14 rules at 34 and above |
 | NDK | 28.2.13676358 |
