@@ -60,12 +60,14 @@ The APK lands in `D:\WarcraftAI-work\build\gradle\app\outputs\apk\debug`. Paths 
 
 The normal APK has no Blizzard files, so it can be published. It carries:
 
-- `assets/wargus.zip`: Wargus's own `campaigns`, `maps`, `shaders` and `scripts`, plus `contrib` as `graphics/ui`, packed by the `packWargusFiles` Gradle task.
+- `assets/wargus.zip`: Wargus's own `campaigns`, `maps`, `shaders` and `scripts`, plus `contrib` as `graphics/ui` and the FreePats instruments as `timidity` (see [music.md](music.md)), packed by the `packWargusFiles` Gradle task.
 - `lib/<abi>/libwartool.so`: Wargus's extractor, built for Android by `android/app/src/main/cpp/CMakeLists.txt` with StormLib and the engine's zlib, libpng and bzip2. It is a program, not a library: Android only unpacks files named `lib*.so`, so it carries that name, and `useLegacyPackaging` makes sure it lands on the phone where it can run. Audio CD ripping is replaced by a stub (`rip_music_android.cpp`).
 
 On first launch `SetupActivity` asks for the Warcraft II folder with the system folder picker, copies it to `files/cd-import` (skipping `DIRECTX6`, `ISP`, `MANUAL` and `UPDATES`), unpacks `wargus.zip` into a new data folder, runs the extractor over it, drops the extractor's copy of `install.exe` (or `install.mpq`), and swaps the folder into place as `data.Wargus`. The extractor's output goes to `files/extract-log.txt`. A Battle.net CD takes under a minute on the emulator and gives about 315 MB.
 
-The Battle.net Edition sold on the Blizzard Shop installs as a folder with `INSTALL.MPQ` (491 MB) instead of the CD's `install.exe`, plus launcher files the extractor ignores. The extractor reads only `INSTALL.MPQ` and `SUPPORT/TOMES`, and builds exactly the same 2,024 files as the CD. Before copying, the app checks for room for the copied folder, plus the extractor's copy of `install.exe`/`install.mpq` (or the whole folder again, for other versions), plus 450 MB for the game data and 50 MB to spare.
+The Battle.net Edition sold on the Blizzard Shop installs as a folder with `INSTALL.MPQ` (491 MB) instead of the CD's `install.exe`, plus launcher files the extractor ignores. The extractor reads only `INSTALL.MPQ` and `SUPPORT/TOMES`, and builds exactly the same 2,024 files as the CD. On Android the extractor no longer copies the archive (`install.exe`, `install.mpq` or the DOS `.war` files) into the data folder, as it does on a PC: it reads it from the app's temporary copy, which is deleted afterwards (`copyArchive` in `wartool.cpp`). So before copying, the app checks for room for the copied folder plus 450 MB for the game data and 50 MB to spare: about 1.1 GB for the shop version.
+
+The menu's demo game, which starts after a few idle minutes, keeps only its latest replay log, as `demo_of_stratagus.log`; older demo logs are deleted (`replay.cpp`). Logs of real games are kept as before.
 
 After each install or update (`.wardroid-wargus` holds the stamp), it lays `wargus.zip` over the existing `data.Wargus` again. Wargus's files and the extracted ones never share a name, so the extracted data stays. This also replaces scripts pushed with adb, so push changed scripts after the first launch of a new build.
 

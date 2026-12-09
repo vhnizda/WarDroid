@@ -61,8 +61,8 @@ public class SetupActivity extends Activity {
     // wartool writes this file when it has finished.
     private static final String EXTRACTED = "extracted";
     private static final long SPARE_BYTES = 50L * 1024 * 1024;
-    // Room for the extracted data, beyond the copied CD files and the copy of
-    // the CD's archive that the extractor keeps until it is deleted.
+    // Room for the extracted game data (about 315 MB) and the extractor's
+    // temporary files, beyond the copied CD files.
     private static final long EXTRACT_BYTES = 450L * 1024 * 1024;
     private static final int PICK_FOLDER = 1;
     // Blizzard sells the Battle.net Edition, which WarDroid is tested with.
@@ -157,10 +157,46 @@ public class SetupActivity extends Activity {
     private void refreshWargusFiles(File data, String stamp) {
         showProgressScreen("Updating the game files.");
         work(() -> {
+            // The instruments now come with the app (FreePats); drop any
+            // older set before laying the new one in.
+            deleteTree(new File(data, "timidity"));
             unzip(WARGUS_ZIP, data, -1, 0, 100, "Updating the game files");
             placeContribFiles(data);
+            useMidiMusic(data);
             writeStamp(new File(data, WARGUS_STAMP), stamp);
         });
+    }
+
+    // Older WarDroid setups played music rendered to Ogg files on a PC. Go
+    // back to Wargus's way: the game's own MIDI files, played on the phone.
+    private static void useMidiMusic(File data) throws IOException {
+        File[] music = new File(data, "music").listFiles();
+        if (music != null) {
+            for (File f : music) {
+                if (f.getName().toLowerCase(Locale.ROOT).endsWith(".ogg")) {
+                    f.delete();
+                }
+            }
+        }
+        File config = new File(data, "scripts/wc2-config.lua");
+        if (!config.exists()) {
+            return;
+        }
+        StringBuilder text = new StringBuilder();
+        try (BufferedReader r = new BufferedReader(
+                new InputStreamReader(new FileInputStream(config), "UTF-8"))) {
+            String line;
+            while ((line = r.readLine()) != null) {
+                if (line.trim().startsWith("wargus.music_extension")) {
+                    line = "wargus.music_extension = \".mid\"";
+                }
+                text.append(line).append('\n');
+            }
+        }
+        config.delete();
+        try (OutputStream os = new FileOutputStream(config)) {
+            os.write(text.toString().getBytes("UTF-8"));
+        }
     }
 
     private void showWelcomeScreen() {
@@ -173,7 +209,7 @@ public class SetupActivity extends Activity {
             + "into a new folder on this phone (for example Download/Warcraft II).\n"
             + "2. Tap the button below and choose that folder.\n\n"
             + "WarDroid then builds its game data from those files. This happens only once, "
-            + "takes a few minutes and needs about 1.5 GB of free space. "
+            + "takes a few minutes and needs about 1.1 GB of free space besides the copied files. "
             + "Afterwards you can delete the copied folder.", 17);
         // Left-aligned, with room on both sides so it never touches the edge.
         message.setGravity(Gravity.START);
@@ -282,22 +318,12 @@ public class SetupActivity extends Activity {
                 + "INSTALL.MPQ or install.exe in it (Battle.net Edition or GOG), or the DATA folder of the DOS CD.");
         }
         long cdBytes = 0;
-        // The extractor copies the game's archive into the data folder until
-        // it is deleted at the end. For the Battle.net CD and the Blizzard
-        // shop version that is install.exe or install.mpq; for others, assume
-        // the whole folder.
-        long archiveBytes = -1;
         for (CdFile f : files) {
             cdBytes += f.size;
-            String p = f.path.toLowerCase(Locale.ROOT);
-            if (p.equals("install.exe") || p.equals("install.mpq")) {
-                archiveBytes = f.size;
-            }
         }
-        if (archiveBytes < 0) {
-            archiveBytes = cdBytes;
-        }
-        long needed = cdBytes + archiveBytes + EXTRACT_BYTES + SPARE_BYTES;
+        // The player's files are copied in first; the extractor reads them
+        // where they are, without a second copy (see copyArchive in wartool).
+        long needed = cdBytes + EXTRACT_BYTES + SPARE_BYTES;
         long free = freeBytes();
         if (free < needed) {
             throw new UserError(notEnoughSpace(needed, free));

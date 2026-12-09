@@ -2420,7 +2420,7 @@ index bcf7a7df..1d4fb3cb 100644
  
  
 diff --git a/wartool.cpp b/wartool.cpp
-index 8e6bfa4b..2360c189 100644
+index 8e6bfa4b..bb9dc06b 100644
 --- a/wartool.cpp
 +++ b/wartool.cpp
 @@ -1929,6 +1929,7 @@ int ConvertMusic(void)
@@ -2458,3 +2458,17 @@ index 8e6bfa4b..2360c189 100644
  		return 1;
  	else
  		return 0;
+@@ -2539,6 +2544,13 @@ int CampaignsCreate(const char* file __attribute__((unused)), int txte, int ofs)
+ #define OUR_EXPANSION_SUBDIR "wargus.exp.data"
+ 
+ void copyArchive(const char* partialPath) {
++#ifdef __ANDROID__
++	// WarDroid runs the extractor over its own temporary copy of the
++	// player's files and deletes the archive afterwards, so a second copy
++	// here would only need another 500 MB of space during setup.
++	(void)partialPath;
++	return;
++#endif
+ 	FILE *source, *target;
+ 	char srcname[PATH_MAX] = {'\0'};
+ 	char tgtname[PATH_MAX] = {'\0'};

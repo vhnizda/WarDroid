@@ -56,7 +56,7 @@ An external mouse and keyboard still work as on PC.
 
 ## Install
 
-You need an Android phone or tablet with Android 6.0 or newer, about 1.5 GB of free space, and your own copy of Warcraft II: the **Battle.net Edition** from the [Blizzard Shop](https://us.shop.battle.net/en-us/product/warcraft-2-battle-net-edition), the **Battle.net Edition CD**, the original **DOS CD**, or the **GOG** version. The app contains no Blizzard files; it builds its game data from yours.
+You need your own copy of Warcraft II: the **Battle.net Edition** from the [Blizzard Shop](https://us.shop.battle.net/en-us/product/warcraft-2-battle-net-edition), the **Battle.net Edition CD**, the original **DOS CD**, or the **GOG** version. The app contains no Blizzard files; it builds its game data from yours. Check the [system requirements](#system-requirements) first, especially the free space.
 
 Tested with the Battle.net Edition from the Blizzard Shop and the Battle.net Edition CD. The DOS CD and GOG versions should work too (the extractor supports them), but they are untested so far.
 
@@ -66,20 +66,46 @@ On your phone, download **[WarDroid.apk](https://github.com/vhnizda/WarDroid/rel
 
 ### 2. Copy your Warcraft II files to the phone
 
-- **From the Blizzard Shop:** install the game on a PC with the Battle.net app. In the app, open the game's settings (the gear next to Play) and choose **Show in Explorer** to find its folder (for example `C:\Program Files (x86)\Warcraft II`). Plug the phone into the PC with a USB cable, choose **File transfer** on the phone, and copy that whole folder to the phone, for example as `Download\Warcraft II`.
-- **From the CD:** put it in a PC, plug the phone into the PC with a USB cable, choose **File transfer** on the phone, and copy everything on the CD into a new folder on the phone, for example `Download\Warcraft II`.
-- **From GOG:** copy the folder Warcraft II is installed in (for example `C:\GOG Games\Warcraft II`) to the phone the same way.
+Everything goes into one folder on the phone: **`Download\Warcraft II`**. Copy all the files, exactly as they are: don't pick files, rename them or unzip anything.
+
+1. On the phone, open the **Files** app (or **My Files**) and create a new folder named `Warcraft II` inside **Download**.
+2. Plug the phone into your PC with a USB cable. On the phone, choose **File transfer** when asked. On the PC, the phone appears in File Explorer; open its **Download\Warcraft II** folder.
+3. Copy your game files into it:
+   - **Blizzard Shop:** install the game with the Battle.net app. In the app, click the gear next to **Play** and choose **Show in Explorer**. That opens the game's folder (usually `C:\Program Files (x86)\Warcraft II`). Select everything in it (**Ctrl+A**) and copy it into the phone's `Download\Warcraft II`. About 580 MB.
+   - **Battle.net Edition CD:** open the CD in File Explorer, select everything on it (**Ctrl+A**) and copy it into the phone's `Download\Warcraft II`. About 570 MB.
+   - **GOG:** open the folder Warcraft II is installed in (usually `C:\GOG Games\Warcraft II`), select everything and copy it the same way.
+   - **DOS CD:** copy everything on the CD the same way.
+4. Wait until Windows says the copy is complete before unplugging the phone.
+
+To check: the phone's `Download\Warcraft II` should now contain the game's files directly: `INSTALL.MPQ` (Blizzard Shop) or `INSTALL.EXE` (CD and GOG), or a `DATA` folder (DOS CD), not just another folder.
 
 ### 3. Let WarDroid build its game data
 
-Open **WarDroid** and tap **Choose Warcraft II folder**. Pick the folder you just copied and allow WarDroid to use it. WarDroid copies the files in, builds its game data with the [Wargus](https://wargus.github.io) extractor, and starts the game. This takes a few minutes and happens only once.
+Open **WarDroid** and tap **Choose Warcraft II folder**. Open **Download**, tap the **Warcraft II** folder, tap **Use this folder**, then **Allow**. (Android doesn't let apps use the Download folder itself, which is why the files go in a folder inside it.)
 
-Afterwards you can delete the copied folder from the phone.
+WarDroid copies the files in, builds its game data with the [Wargus](https://wargus.github.io) extractor, and starts the game. This takes a few minutes and happens only once. If you picked the wrong folder or there isn't enough space, WarDroid says so and nothing is changed: fix it and tap the button again.
+
+Afterwards you can delete `Download\Warcraft II` to free about 580 MB, or keep it: you'll need it again only if you uninstall WarDroid or clear its data.
 
 **Updating:** download the new WarDroid.apk and install it over the old one. Your game data and saves stay.
 
-**Optional:** the original music is MIDI. For better-sounding music, see [docs/music.md](docs/music.md).
+**Music:** the game's original MIDI music plays on the phone, using the free [FreePats](https://freepats.zenvoid.org) instruments, as in Wargus. See [docs/music.md](docs/music.md).
 
 ## Build it yourself
 
 To build the app from source, see [docs/building.md](docs/building.md). More technical notes are in [docs/developer-notes.md](docs/developer-notes.md).
+
+## System requirements
+
+| | |
+|---|---|
+| **Game** | Your own Warcraft II: Battle.net Edition (Blizzard Shop or CD), the original DOS CD, or the GOG version |
+| **Android** | 6.0 or newer |
+| **Processor** | ARM, 32-bit or 64-bit (nearly every Android phone and tablet) |
+| **Screen** | Phone or tablet, played in landscape |
+| **Controls** | Touch. A mouse and keyboard also work. |
+| **App** | About 45 MB to download, about 65 MB installed |
+| **Free space to set up** | About 1.1 GB, plus the about 580 MB of game files you copy to the phone: about 1.8 GB in all |
+| **Space after setup** | About 400 MB (the app and its game data), once you delete the copied game files |
+| **Internet** | Only to download the app. Multiplayer games run over local Wi-Fi. |
+| **Tested on** | Samsung Galaxy S9, a Huawei Mate phone, and an Android 12 emulator |

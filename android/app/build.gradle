@@ -19,9 +19,24 @@ def dataExcludes = ['install.exe']
 // player extracts from their own Warcraft II CD.
 def wargusDir = file('../../game/wargus')
 def wargusAssets = file("${workDir}/build/wargus-assets")
+// FreePats 2006 (GPL), the instrument set Wargus plays its MIDI music with,
+// unchanged. The engine reads data.Wargus/timidity/timidity.cfg, so Wargus's
+// usual map, crude.cfg, also goes in under that name. See docs/music.md.
+def freepatsDir = file(providers.gradleProperty('warcraftai.freepats').getOrElse("${workDir}/freepats"))
 def packWargus = tasks.register('packWargusFiles', Zip) {
+    doFirst {
+        if (!new File(freepatsDir, 'crude.cfg').exists()) {
+            throw new GradleException("FreePats not found in ${freepatsDir}: see docs/music.md")
+        }
+    }
     from(wargusDir) { include 'campaigns/**', 'maps/**', 'shaders/**', 'scripts/**' }
     from("${wargusDir}/contrib") { into 'graphics/ui' }
+    from(freepatsDir) { into 'timidity' }
+    from(freepatsDir) {
+        include 'crude.cfg'
+        rename { 'timidity.cfg' }
+        into 'timidity'
+    }
     destinationDirectory = wargusAssets
     archiveFileName = 'wargus.zip'
     // The same files give the same zip, so packaging can skip it.

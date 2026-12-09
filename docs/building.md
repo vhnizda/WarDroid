@@ -91,4 +91,4 @@ cmake --build build/host-wargus --config Release --target wartool
    ```
 3. Open **WarDroid** on your phone.
 
-**Optional:** the original music is MIDI. For better-sounding music, see [music.md](music.md). More technical notes are in [developer-notes.md](developer-notes.md).
+How the music is played: [music.md](music.md). More technical notes are in [developer-notes.md](developer-notes.md).

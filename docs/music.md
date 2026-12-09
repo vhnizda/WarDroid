@@ -1,20 +1,20 @@
-﻿# Music
+# Music
 
-The Battle.net Edition's music is MIDI. It's rendered on the PC to Ogg Vorbis with FluidSynth and the GeneralUser GS SoundFont (free licence, kept in `D:\WarcraftAI-work\soundfont`), which sounds as the SoundFont intends and costs the phone nothing to synthesise. FluidSynth 2.6.1 for Windows is in `D:\WarcraftAI-work\tools\fluidsynth`, from the official GitHub releases. The script also trims silence that some MIDI files leave after their last note:
+Warcraft II's music is MIDI. WarDroid plays it the way Wargus does: the game's own MIDI files, extracted from the player's copy, played on the phone by TiMidity (built into the engine's SDL_mixer) with the free **FreePats** instrument set. Nothing is converted or rendered on a PC, and no music is shipped with the app.
 
-```powershell
-powershell -File android\music\render-music.ps1 -FluidSynth D:\WarcraftAI-work\tools\fluidsynth\fluidsynth-v2.6.1-win10-x64-cpp11\bin\fluidsynth.exe -SoundFont D:\WarcraftAI-work\soundfont\GeneralUser-GS\GeneralUser-GS.sf2 -Music D:\WarcraftAI-work\data.Wargus\music -Out D:\WarcraftAI-work\data.Wargus\music
+## FreePats
+
+The app carries FreePats 2006 unchanged (GPL v2 or later; see its `COPYING`). It is the set Wargus's own build downloads, and `crude.cfg` is the instrument map Wargus uses. The packing step puts the whole set into `wargus.zip` under `timidity/`, with `crude.cfg` also copied as `timidity.cfg`, because the engine reads `data.Wargus/timidity/timidity.cfg`.
+
+Wargus's download address (`freepats.zenvoid.org/freepats-20060219.tar.xz`) no longer works. The same set is in Debian's archive, which records its checksum:
+
+```
+http://deb.debian.org/debian/pool/main/f/freepats/freepats_20060219.orig.tar.gz
+SHA-256 70bf8ca084df3903d6c9de43fe20539fc0a553d95cfba4d525da3fe66fda5f10
 ```
 
-Then set `wargus.music_extension = ".ogg"` in `data.Wargus/scripts/wc2-config.lua`.
+It holds `upstream/freepats-20060219.tar.bz2`; unpack that and put its `freepats` folder at `D:\WarcraftAI-work\freepats` (or pass `-Pwarcraftai.freepats=<folder>` to Gradle). The build stops with a message if the folder is missing.
 
-The fallback is to play the MIDI files on the device through TiMidity, with `wargus.music_extension = ".mid"`. That needs instruments in `data.Wargus/timidity`. Build the converter once, then run the script, which keeps only the instruments the music uses and removes the vibrato that `unsf` adds to brass and winds:
+## Older setups
 
-```powershell
-cmake -S D:/w/engine/stratagus/third-party/unsf -B D:/WarcraftAI-work/build/host-unsf -G "Visual Studio 17 2022" -A x64
-cmake --build D:/WarcraftAI-work/build/host-unsf --config Release
-powershell -File android\music\make-timidity.ps1 -SoundFont D:\WarcraftAI-work\soundfont\GeneralUser-GS\GeneralUser-GS.sf2 -Music D:\WarcraftAI-work\data.Wargus\music -Out D:\WarcraftAI-work\data.Wargus\timidity -Unsf D:\WarcraftAI-work\build\host-unsf\Release\unsf.exe
-```
-
-The app reads game data from `Android/data/com.vaclav.wargusport/files/data.Wargus` on the device. The app has no importer yet, so copy the folder with `adb push`.
-
+Earlier WarDroid builds played music rendered to Ogg files on a PC, or used a trimmed GeneralUser GS instrument set with the vibrato removed. That work is kept on the `midi-converted-to-ogg` branch. When a phone with such a setup installs this version, the app removes the old instruments and Ogg files and switches the game back to the MIDI files.

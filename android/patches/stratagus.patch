@@ -122,6 +122,54 @@ index 3fb3ed6fb..1cf7cdffc 100644
  }
  
  //@}
+diff --git a/src/game/replay.cpp b/src/game/replay.cpp
+index 1875c74d4..922a816d8 100644
+--- a/src/game/replay.cpp
++++ b/src/game/replay.cpp
+@@ -54,7 +54,9 @@
+ #include "unittype.h"
+ #include "version.h"
+ 
++#include <cstring>
+ #include <ctime>
++#include <fstream>
+ #include <sstream>
+ 
+ extern fs::path ExpandPath(const std::string &path);
+@@ -351,8 +353,31 @@ void CommandLog(const char *action,
+ 
+ 		fs::create_directories(path);
+ 
+-		path /= "log_of_stratagus_" + std::to_string(ThisPlayer->Index) + "_"
+-		      + std::to_string((intmax_t) now) + ".log";
++		// The main menu plays a demo every few minutes. Keep only the latest
++		// demo's log under one fixed name, and remove the older ones that
++		// were saved under the usual dated names.
++		const bool demo = strncmp(CurrentMapPath, "maps/demo/", 10) == 0;
++		if (demo) {
++			std::error_code ec;
++			for (const auto &entry : fs::directory_iterator(path, ec)) {
++				const std::string name = entry.path().filename().string();
++				if (name.rfind("log_of_stratagus_", 0) != 0) {
++					continue;
++				}
++				std::ifstream old(entry.path(), std::ios::binary);
++				std::string head(2048, '\0');
++				old.read(&head[0], head.size());
++				head.resize(old.gcount());
++				old.close();
++				if (head.find("MapPath = \"maps/demo/") != std::string::npos) {
++					fs::remove(entry.path(), ec);
++				}
++			}
++			path /= "demo_of_stratagus.log";
++		} else {
++			path /= "log_of_stratagus_" + std::to_string(ThisPlayer->Index) + "_"
++			      + std::to_string((intmax_t) now) + ".log";
++		}
+ 
+ 		LogFile = std::make_unique<CFile>();
+ 		if (LogFile->open(path.string().c_str(), CL_OPEN_WRITE) == -1) {
 diff --git a/src/include/cursor.h b/src/include/cursor.h
 index c9943b60d..8c69954f3 100644
 --- a/src/include/cursor.h
